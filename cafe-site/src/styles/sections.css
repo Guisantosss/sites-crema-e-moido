@@ -1271,6 +1271,23 @@ html.is-loading {
   color: var(--c-text);
 }
 
+.footer__motion {
+  justify-self: start;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--c-muted);
+  font: inherit;
+  font-size: var(--t-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.footer__motion:hover {
+  color: var(--c-text);
+}
+
 /* ============ Telas menores ============ */
 @media (max-width: 900px) {
   .graos__body {

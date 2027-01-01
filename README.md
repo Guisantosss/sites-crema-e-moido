@@ -30,7 +30,7 @@ As duas marcas são fictícias, criadas para portfólio.
 - **Animação por sequência de quadros em `<canvas>`**, sincronizada com a rolagem pelo GSAP ScrollTrigger e suavizada com Lenis. O Moído usa 288 quadros em três cenas; o Crema monta um filme único de seis etapas.
 - **Carregamento sob demanda no Crema.** Os quadros são decodificados perto do ponto da rolagem; se o quadro pedido ainda não chegou, aparece o mais próximo já pronto e o exato entra com prioridade.
 - **Celular com material próprio:** quadros recortados e mais leves para tela em pé, e layouts que trocam conforme a proporção da tela (no Moído, o cardápio vira carrossel de arrastar).
-- **Respeito a "reduzir movimento"** (`prefers-reduced-motion`) e fontes servidas pelo próprio site.
+- **Opção "Reduzir movimento" no rodapé**, que troca a animação por uma versão parada e guarda a escolha, e fontes servidas pelo próprio site.
 - **Pipeline de mídia automatizado.** Imagens e clipes foram gerados com IA (Gemini e Google Flow); scripts próprios extraem os quadros, medem a cor de fundo de cada cena e reescrevem a configuração do site, para a imagem emendar no fundo da página sem borda.
 - **Deploy contínuo:** o workflow descobre sozinho cada pasta com `package.json`, monta e publica, com as actions fixadas por commit.
 

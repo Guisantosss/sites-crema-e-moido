@@ -1,9 +1,10 @@
 // Inclinação 3D ao passar o mouse (só computador), com um reflexo de luz que acompanha o cursor. Volta suave ao
 // sair. Hoje vale para o palco da embalagem na seção de grãos.
+import { reducedMotion } from "../motion.js";
+
 export function initTilt({ gsap, selector = ".graos__stage", max = 8 }) {
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!fine || reduced) return;
+  if (!fine || reducedMotion) return;
 
   document.querySelectorAll(selector).forEach((card) => {
     const glare = document.createElement("span");

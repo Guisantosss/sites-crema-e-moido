@@ -1,9 +1,10 @@
 // Cursor próprio (só computador com mouse): um ponto que segue na hora e um anel que vem atrás.
 // Sobre links e botões o anel cresce. O cursor nativo some só onde o próprio aparece.
+import { reducedMotion } from "../motion.js";
+
 export function initCursor({ gsap }) {
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!fine || reduced) return;
+  if (!fine || reducedMotion) return;
 
   const ring = document.createElement("div");
   const dot = document.createElement("div");

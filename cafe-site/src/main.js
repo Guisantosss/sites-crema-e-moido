@@ -15,6 +15,7 @@ import { initFilm } from "./film/film.js";
 import { initCursor } from "./fx/cursor.js";
 import { initMagnetic } from "./fx/magnetic.js";
 import { initTilt } from "./fx/tilt.js";
+import { initMotionToggle, reducedMotion } from "./motion.js";
 import { markVisible } from "./fx/visibility.js";
 import { initCardapio } from "./sections/cardapio.js";
 import { initFaixa } from "./sections/faixa.js";
@@ -35,7 +36,6 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 window.scrollTo(0, 0);
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.toggle("reduced-motion", reducedMotion);
 
 // Rolagem suave: Lenis no mouse e no trackpad; no toque fica a rolagem nativa do celular (mais fiel no iPhone).
@@ -45,7 +45,8 @@ document.documentElement.classList.toggle("reduced-motion", reducedMotion);
 const touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 let lenis = null;
 if (!reducedMotion && !touch) {
-  lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
+  // respectReducedMotion: quem decide é o motion.js, não a opção do sistema
+  lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, respectReducedMotion: false });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -60,6 +61,8 @@ if (reducedMotion) {
 } else {
   initPreloader({ gsap, film, lenis, onReveal: () => playIntro({ gsap, SplitText }) });
 }
+
+initMotionToggle();
 
 const nextTask = () => new Promise((resolve) => setTimeout(resolve, 0));
 const sections = [

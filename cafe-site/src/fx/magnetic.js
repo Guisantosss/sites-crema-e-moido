@@ -1,12 +1,13 @@
 // Botões magnéticos: perto do cursor, o botão é puxado um pouco na direção dele (e o texto, um pouco mais).
 // Ao sair, volta suave para o lugar. Só computador com mouse.
+import { reducedMotion } from "../motion.js";
+
 const MAX_SHIFT = 14; // px: puxão sutil (sem limite, perto da borda o botão andava 40 px e parecia defeito)
 
 export function initMagnetic({ gsap, selector = ".btn--magnetic", strength = 0.3, radius = 90 }) {
   const clampShift = gsap.utils.clamp(-MAX_SHIFT, MAX_SHIFT);
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!fine || reduced) return;
+  if (!fine || reducedMotion) return;
 
   document.querySelectorAll(selector).forEach((btn) => {
     const label = btn.querySelector("span") ?? btn;

@@ -13,10 +13,10 @@ import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import Lenis from "lenis";
 import { SEQ, IMPACT_AT, LABEL_ANCHORS, HERO_BURGER } from "./config";
 import { ImageSequence } from "./sequence";
+import { initMotionToggle, reducedMotion as reduced } from "./motion";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
 
-const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(pointer: fine)").matches;
 const isSmall = () => window.matchMedia("(max-width: 767px)").matches;
 // rótulos das camadas: dos lados do lanche só em tela deitada; em pé (celular, tablet em pé) um por vez embaixo
@@ -488,4 +488,5 @@ function initAll() {
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 }
 
+initMotionToggle();
 boot();
