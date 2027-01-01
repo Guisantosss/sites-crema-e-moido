@@ -4,8 +4,8 @@ Dois sites vitrine em que a rolagem conduz a história. Cada um é um projeto Vi
 
 | Site | O que é | No ar |
 |---|---|---|
-| **Moído** | Hamburgueria de smash burger: o lanche se desmonta e é prensado na chapa conforme a rolagem | [abrir](https://guisantosss.github.io/MeusSites/moido-site/) |
-| **Crema** | Café de especialidade: um filme de seis etapas, da cereja à xícara, controlado pela rolagem | [abrir](https://guisantosss.github.io/MeusSites/cafe-site/) |
+| **Moído** | Hamburgueria de smash burger: o lanche se desmonta e é prensado na chapa conforme a rolagem | [abrir](https://guisantosss.github.io/sites-crema-e-moido/moido-site/) |
+| **Crema** | Café de especialidade: um filme de seis etapas, da cereja à xícara, controlado pela rolagem | [abrir](https://guisantosss.github.io/sites-crema-e-moido/cafe-site/) |
 
 As duas marcas são fictícias, criadas para portfólio.
 
@@ -52,7 +52,7 @@ npm run preview   # serve o dist/
 ## Estrutura
 
 ```
-MeusSites/
+sites-crema-e-moido/
 ├── moido-site/              # Moído (Vite + TypeScript)
 ├── cafe-site/               # Crema (Vite)
 ├── docs/                    # imagens deste README
